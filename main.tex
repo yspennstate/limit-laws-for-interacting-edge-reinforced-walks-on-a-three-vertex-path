@@ -1,0 +1,990 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{array,longtable}
+\ifdefined\pdfglyphtounicode
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{producttext}{220F}
+\pdfglyphtounicode{productdisplay}{220F}
+\pdfglyphtounicode{summationtext}{2211}
+\pdfglyphtounicode{summationdisplay}{2211}
+\pdfglyphtounicode{integraltext}{222B}
+\pdfglyphtounicode{integraldisplay}{222B}
+\pdfglyphtounicode{uniontext}{22C3}
+\pdfglyphtounicode{uniondisplay}{22C3}
+\pdfglyphtounicode{intersectiontext}{22C2}
+\pdfglyphtounicode{intersectiondisplay}{22C2}
+\pdfglyphtounicode{coproducttext}{2210}
+\pdfglyphtounicode{coproductdisplay}{2210}
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\pdfglyphtounicode{braceleftbig}{007B}
+\pdfglyphtounicode{bracerightbig}{007D}
+\pdfglyphtounicode{braceleftBig}{007B}
+\pdfglyphtounicode{bracerightBig}{007D}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{vextendsingle}{007C}
+\pdfglyphtounicode{vextenddouble}{2016}
+\pdfglyphtounicode{radicalbig}{221A}
+\pdfglyphtounicode{radicalBig}{221A}
+\pdfglyphtounicode{radicalbigg}{221A}
+\pdfglyphtounicode{radicalBigg}{221A}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{braceleftBigg}{007B}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{bracerightBigg}{007D}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+\pdfglyphtounicode{angbracketleftbig}{27E8}
+\pdfglyphtounicode{angbracketleftBig}{27E8}
+\pdfglyphtounicode{angbracketleftbigg}{27E8}
+\pdfglyphtounicode{angbracketleftBigg}{27E8}
+\pdfglyphtounicode{angbracketrightbig}{27E9}
+\pdfglyphtounicode{angbracketrightBig}{27E9}
+\pdfglyphtounicode{angbracketrightbigg}{27E9}
+\pdfglyphtounicode{angbracketrightBigg}{27E9}
+\pdfglyphtounicode{floorleftbig}{230A}
+\pdfglyphtounicode{floorleftBig}{230A}
+\pdfglyphtounicode{floorleftbigg}{230A}
+\pdfglyphtounicode{floorleftBigg}{230A}
+\pdfglyphtounicode{floorrightbig}{230B}
+\pdfglyphtounicode{floorrightBig}{230B}
+\pdfglyphtounicode{floorrightbigg}{230B}
+\pdfglyphtounicode{floorrightBigg}{230B}
+\pdfglyphtounicode{ceilingleftbig}{2308}
+\pdfglyphtounicode{ceilingleftBig}{2308}
+\pdfglyphtounicode{ceilingleftbigg}{2308}
+\pdfglyphtounicode{ceilingleftBigg}{2308}
+\pdfglyphtounicode{ceilingrightbig}{2309}
+\pdfglyphtounicode{ceilingrightBig}{2309}
+\pdfglyphtounicode{ceilingrightbigg}{2309}
+\pdfglyphtounicode{ceilingrightBigg}{2309}
+\pdfglyphtounicode{hatwide}{005E}
+\pdfglyphtounicode{hatwider}{005E}
+\pdfglyphtounicode{hatwidest}{005E}
+\pdfglyphtounicode{mapsto}{21A6}
+\pdfglyphtounicode{tildewide}{007E}
+\pdfglyphtounicode{tildewider}{007E}
+\pdfglyphtounicode{tildewidest}{007E}
+\pdfgentounicode=1
+\fi
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks,hyperfootnotes=false]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Beta}{\operatorname{Beta}}
+\newcommand{\pair}[2]{\begin{pmatrix}#1\\#2\end{pmatrix}}
+\title{Limit laws for interacting edge-reinforced walks\\ on a three-vertex path}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every departure from the middle vertex earns a unit of edge weight
+immediately and another unit on the return trip. We show that the
+timing of the second unit determines whether the limiting edge
+proportion has a Beta law. With finitely many walkers and a schedule
+chosen independently of the edge draws, the limit law is equivalent
+to Lebesgue measure. It is Beta exactly when, almost surely, each
+departure is followed by the same walker's return before the next
+departure.
+For two walkers with unit initial weights, the variance is strictly
+larger under independent fair selection than under alternating
+selection. These results prove Conjectures 3.2 and 3.11 of
+Gantert, Michel and de Paula Reis. We also prove their conditional
+central limit conjecture with the variance specified for each time
+scale. The conditional approximation in total variation by a
+normal law with the current proportion has error of order the
+inverse square root of the number of moves, almost surely.
+\end{abstract}
+
+\section{When does the schedule matter?}\label{sec:model}
+
+\leavevmode\phantomsection\label{nt:40}Two walkers start at the center of the path $-1,0,1$. Both
+edges have weight one. At each step one walker moves.
+It chooses an incident edge with probability proportional to
+its current weight, and the weight increases by one on traversal.
+Consider two ways to choose who moves. In the alternating
+schedule, the sequence of labels is $1,2,1,2,\ldots$. In the
+random schedule, the labels are independent fair coin tosses,
+independent of the randomness for the edge draws.
+
+\leavevmode\phantomsection\label{nt:49}Write $L_m$ and $R_m$ for the left and right weights after $m$
+steps, and $N_m=L_m/(L_m+R_m)$ for the left proportion. Denote
+its limits in the two models by $U_{\rm alt}$ and $U_{\rm rd}$.
+The choice of left edge is immaterial here by reflection.
+
+\begin{theorem}\label{two}
+\leavevmode\phantomsection\label{nt:55}The limits exist almost surely. Both laws have densities strictly
+positive almost everywhere on $(0,1)$ and no mass at the endpoints.
+Neither law is Beta. They are different. More precisely, with
+$H(V)=\E[V(1-V)]$ for a random variable $V$ in $[0,1]$,
+\[
+ \frac18 < \frac{55}{432}
+ \le H(U_{\rm rd}) \le \frac{55}{414}
+ < \frac{19}{144}\frac{106}{105}
+ \le H(U_{\rm alt}).
+\]
+Random selection gives at least $61/173880$ more variance
+than alternation.
+\end{theorem}
+
+Gantert, Michel and de Paula Reis~\cite[Theorems 3.1 and 3.3]{GMR}
+proved convergence in both cases. Their Conjectures 3.2 and 3.11
+ask about densities, the Beta family and the difference between
+the two laws. See also Michel~\cite[Conjectures 5.3 and 5.10]{M}.
+Theorem~\ref{two} addresses all these questions. In fact, the first
+two have answers for a much wider class of schedules.
+
+\leavevmode\phantomsection\label{nt:76}Let $K\ge1$ be a finite number of walkers, all starting at the
+center, and let the initial left and right weights be $a,b>0$.
+Set $S=a+b$ and $\mu=a/S$. A schedule is an infinite sequence of
+walker labels, fixed or sampled independently of all the random
+variables used for edge choices. Some labels may occur only finitely
+often. A departure is a move from the center. A return is the forced
+move back to the center. We say that departures \emph{overlap} if
+some walker is still outside when a new departure takes place.
+
+\leavevmode\phantomsection\label{nt:85}For $u,v>0$ we write $\Beta(u,v)$ for the probability measure on
+$(0,1)$ with density proportional to $x^{u-1}(1-x)^{v-1}$.
+
+\begin{theorem}\label{general}
+\leavevmode\phantomsection\label{nt:89}For every such schedule, $N_m$ converges almost surely to a limit
+$U$ of mean $\mu$. Its law and $\Beta(a/2,b/2)$ have the same
+null sets. If overlap has probability zero, the limit law is
+$\Beta(a/2,b/2)$. If overlap has positive probability, the law is
+outside the entire Beta family.
+\end{theorem}
+
+For example, with two walkers, the repeating schedule $1,1,2,2$
+gives the ordinary urn law. Moving a single departure ahead of
+one return can change the limit law, even if all later trips are
+completed one at a time. The proof will show where this difference
+persists.
+
+\leavevmode\phantomsection\label{nt:102}Our reference process is the urn of Eggenberger and P\'olya
+\cite{EP}. We use the description in~\cite[Theorem 2.1]{Pem}. We credit a return at departure
+and control the error that this change makes in the law of all
+future choices. The same estimate, applied after a long history,
+will give a conditional central limit theorem in
+Section~\ref{sec:clt}. Each meeting takes four moves on average
+for the two schedules of Theorem~\ref{two}. This accounts for
+the different variances in the two time scales.
+
+\section{Comparing the sequence of departures with an urn}\label{sec:compare}
+
+\leavevmode\phantomsection\label{nt:113}Fix the schedule. The distinction between departures and returns
+is then deterministic, since each label alternates between the two.
+In particular, there are infinitely many departures. Write $X_i$
+for the indicator of a left choice on departure $i$, numbered
+from one. Immediately before departure $n+1$, put
+\[
+ Y_n=\sum_{i=1}^n X_i,\qquad
+ A_n=a+2Y_n,\qquad B_n=b+2(n-Y_n),\qquad D_n=S+2n .
+\]
+These are the left count and the weights and total that would
+result if every departure had already been matched by a return.
+\leavevmode\phantomsection\label{nt:124}Let $r_n$ be the number of pending returns and $\ell_n$ the
+number of them on the left. The former is deterministic and at
+most $K$. The latter depends on the choices. Given the first $n$
+choices the chance of going left is
+\begin{equation}\label{probs}
+ p_n=\frac{A_n-\ell_n}{D_n-r_n}.
+ \qquad\text{For comparison put}\qquad
+ q_n=\frac{A_n}{D_n}.
+\end{equation}
+\leavevmode\phantomsection\label{nt:133}Let $\mathsf P$ be the law on binary sequences given by $p_n$
+and $\mathsf Q$ the law given by $q_n$. Both give every finite
+string positive probability. We claim that they have the same
+null sets on the entire sequence space.
+
+\begin{lemma}\label{eqv}
+The laws $\mathsf P$ and $\mathsf Q$ are mutually absolutely continuous.
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:143}For each history,
+\[
+ p_n\ge q_n/2,\qquad 1-p_n\ge (1-q_n)/2,\qquad
+ |p_n-q_n|\le 2K/D_n.
+\]
+Indeed $\ell_n\le Y_n$, $r_n-\ell_n\le n-Y_n$, and
+$D_n-r_n\ge D_n/2$ because $r_n\le n$. For the last bound use
+$p_n-q_n=(r_nq_n-\ell_n)/(D_n-r_n)$.
+
+\leavevmode\phantomsection\label{nt:152}Under either law, denote the conditional chance of a left
+departure by $h_n$. The reciprocal weight satisfies
+\[
+ \E\left[\frac1{A_n}-\frac1{A_{n+1}}\ \middle|\ X_1,\ldots,X_n\right]
+ =\frac{2h_n}{A_n(A_n+2)}
+ \ge\frac{1}{D_n(A_n+2)}
+ \ge\frac{a}{a+2}\frac1{D_n A_n}.
+\]
+The analogous estimate holds on the right. Summing and taking
+expectations gives, under both laws,
+\begin{equation}\label{summable}
+ \sum_{n\ge0}\E\left[\frac1{D_n A_n}+\frac1{D_n B_n}\right]
+ \le \frac{a+2}{a^2}+\frac{b+2}{b^2}.
+\end{equation}
+
+\leavevmode\phantomsection\label{nt:167}Write $d(x,y)$ for the relative entropy of a Bernoulli law of
+parameter $x$ with respect to one of parameter $y$. Using natural
+logarithms and $\log t\le t-1$ gives
+\[
+ d(x,y)=x\log\frac{x}{y}+(1-x)\log\frac{1-x}{1-y}
+ \le\frac{(x-y)^2}{y(1-y)}\qquad(0<x,y<1).
+\]
+Thus both $d(p_n,q_n)$ and $d(q_n,p_n)$ are at most
+\[
+ \frac{16K^2}{A_nB_n}
+ =16K^2\left(\frac1{D_n A_n}+\frac1{D_n B_n}\right).
+\]
+\leavevmode\phantomsection\label{nt:179}For each finite initial segment, the log likelihood ratio is
+the sum of the one-step log likelihood ratios. Taking conditional
+expectations in order and using~\eqref{summable} bounds both
+relative entropies of the segment laws by the same finite constant
+$C=16K^2((a+2)/a^2+(b+2)/b^2)$, uniformly in the length.
+
+\leavevmode\phantomsection\label{nt:185}For an event $E$ determined by that segment, group the strings
+according to $E$ and its complement. Convexity of $t\log t$ gives
+$d(\mathsf P(E),\mathsf Q(E))\le C$, hence
+\[
+ \mathsf P(E)\log(1/\mathsf Q(E))\le C+\log 2
+\]
+whenever $0<\mathsf Q(E)<1$. The same bound holds with the laws
+interchanged. Every measurable event can be approximated in
+$\mathsf P+\mathsf Q$ measure by events determined by finite
+segments. Indeed, the class admitting such approximations contains
+the cylinder algebra and is closed under monotone limits. Approximating
+a $\mathsf Q$-null event gives $\mathsf P$-measure zero, and conversely.
+\end{proof}
+
+\leavevmode\phantomsection\label{nt:199}Under $\mathsf Q$ the probability of any specified string of length
+$n$ with $j$ ones is
+\[
+ \frac{\prod_{i=0}^{j-1}(a+2i)\prod_{i=0}^{n-j-1}(b+2i)}
+      {\prod_{i=0}^{n-1}(S+2i)}.
+\]
+Empty products are one. This is the integral of $x^j(1-x)^{n-j}$
+against $\Beta(a/2,b/2)$, by the beta integral. Thus one can
+first draw a parameter with that law and then make independent
+Bernoulli draws with that parameter. The strong law yields
+$Y_n/n\to U$ almost surely under $\mathsf Q$ with the stated
+Beta law. Lemma~\ref{eqv} gives almost-sure convergence under
+$\mathsf P$ and equivalence of the limit laws. After any $m$ steps,
+if there have been $n$ departures, at most $K$ returns are pending.
+Thus $2n-K\le m\le 2n$ and $0\le A_n-L_m\le K$. Here $A_n$ counts
+the first $n$ choices regardless of the time of their returns.
+These bounds give $N_m\to U$ at all times. With no overlap
+$p_n=q_n$ throughout, so equality of the two laws holds in that case.
+
+\section{What a single overlap changes}\label{sec:overlap}
+
+\leavevmode\phantomsection\label{nt:220}Still condition on a fixed schedule. For $i<j$ let $w_{ij}$ be
+one if departure $i$ is still awaiting its return just before
+departure $j$, and two otherwise. These weights are deterministic.
+Set
+\[
+ t_j=S+\sum_{i<j}w_{ij}.
+\]
+\leavevmode\phantomsection\label{nt:227}The conditional mean of $X_j$ is
+$(a+\sum_{i<j}w_{ij}X_i)/t_j$. Induction gives
+$\E X_j=\mu$ for every $j$. Thus $\E U=\mu$ by bounded convergence.
+
+\begin{lemma}\label{smaller}
+\leavevmode\phantomsection\label{nt:232}Set $c=\mu(a+2)/(S+2)$. For every schedule, $\E U^2\le c$.
+If the schedule contains even one overlap, $\E U^2<c$.
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:237}The number $c$ is the second moment of $\Beta(a/2,b/2)$. For
+distinct $i,j$ put $\delta_{ij}=c-\E[X_iX_j]$, with
+$\delta_{ji}=\delta_{ij}$. For $i<j$, multiply the conditional
+mean by $X_i$, take expectations and use $X_i^2=X_i$. Since
+$(S+2)c=(a+2)\mu$, this gives
+\begin{equation}\label{deficit}
+ t_j\delta_{ij}=(2-w_{ij})(\mu-c)
+       +\sum_{\substack{h<j\\h\ne i}}w_{hj}\delta_{ih}.
+\end{equation}
+All deficits are nonnegative by induction, since $\mu-c>0$.
+
+\leavevmode\phantomsection\label{nt:248}Suppose $w_{ij}=1$. Then $\delta_{ij}>0$. For each $u>j$
+we have
+\[
+ \delta_{iu}\ge \frac{\delta_{ij}}{S+2j}.
+\]
+Indeed, in~\eqref{deficit} for $(i,u)$ the term from $j$ gives
+at least $\delta_{ij}$. By induction on $u$, terms with $j<h<u$
+give at least the displayed lower bound times $\sum_{j<h<u}w_{hu}$.
+The denominator satisfies $t_u\le S+2j+\sum_{j<h<u}w_{hu}$.
+Apply the argument once more, this time holding both indices
+above $j$. We claim that
+\begin{equation}\label{persistent}
+ \delta_{uv}\ge\frac{\delta_{ij}}{(S+2j)(S+2j+2)}
+ \qquad(j<u<v).
+\end{equation}
+In fact, induct simultaneously over the larger index $v$ for
+all $u$ between $j$ and $v$. The term from $i$ contributes at
+least $\delta_{ij}/(S+2j)$, and the denominator is at most
+$S+2j+2+\sum_{j<h<v,\,h\ne u} w_{hv}$. The additional term $2$
+accounts for the missing diagonal term with $h=u$.
+
+The diagonal contributes at most $1/n$ to $\E[(Y_n/n)^2]$.
+A proportion tending to one of the off-diagonal pairs have
+both indices greater than $j$ for any fixed $j$. Bounded
+convergence now gives the two assertions, using nonnegativity
+in general and~\eqref{persistent} in the overlap case.
+\end{proof}
+
+\begin{lemma}\label{endpoint}
+\leavevmode\phantomsection\label{nt:277}There exist constants $C_0>0$ and $n_0\ge1$, depending only on
+$a,b,K$, such that
+\[
+ \Prob\{U\le 2a/(S+2n)\}\ge C_0 n^{-a/2}
+ \qquad(n\ge n_0).
+\]
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:286}Let $E_n$ mean that all first $n$ departures go right.
+For these histories each return also goes right. By
+\eqref{probs},
+\[
+ \Prob(E_n)=\prod_{i=0}^{n-1}\left(1-\frac{a}{S+2i-r_i}\right).
+\]
+The first factors are bounded below by $1-a/(S+i)>0$.
+For all sufficiently large $i$ the logarithm of the $i$th
+factor is $-a/(2i)+O(i^{-2})$ uniformly over schedules because
+$0\le r_i\le K$. Summing shows that $\Prob(E_n)$ is bounded
+below by a positive constant times $n^{-a/2}$.
+
+\leavevmode\phantomsection\label{nt:298}Condition on $E_n$. Just after the $n$th departure the left
+weight is $a$ and the total weight is at least $S+2n-K$.
+Let $b_n=a/(S+2n-K)$ for large $n$. The conditional probability
+of moving left along the left edge, or of returning along that
+edge, is at most $b_n$ at every later step, with the probability
+taken given $E_n$ alone. Indeed, a return repeats an earlier
+choice, and any still pending choice from the first $n$ is right.
+For a departure, the expected left weight increases by at most
+$b_n$ per intervening step by induction, while the total weight
+increases by one per step. The departure rule gives the induction
+step. Consequently $\E[U\mid E_n]\le b_n$. For large $n$,
+$b_n\le 3a/(2(S+2n))$. Markov's inequality gives conditional
+probability at least $1/4$ below the threshold in the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{general}]
+The assertions on convergence, null sets and the case of no
+overlap follow from Section~\ref{sec:compare}. They pass to
+a random schedule by conditioning. The conditional mean is
+always $\mu$. If overlap has positive probability, Lemma~\ref{smaller}
+gives $\E U^2<c$ even after averaging. The lower bound of
+Lemma~\ref{endpoint} is uniform in the schedule.
+
+\leavevmode\phantomsection\label{nt:321}Suppose the limit were $\Beta(u,v)$. Its mean forces
+$u=\theta a$ and $v=\theta b$ for some $\theta>0$.
+Its second moment is $\mu(\theta a+1)/(\theta S+1)$, a strictly
+decreasing function of $\theta$, equal to $c$ at $\theta=1/2$.
+Thus $\theta>1/2$. Yet its mass on $[0,x]$ is $O(x^{\theta a})$
+as $x$ decreases to zero, contradicting Lemma~\ref{endpoint}.
+\end{proof}
+
+\section{Two alternating walkers}\label{sec:alternating}
+
+\leavevmode\phantomsection\label{nt:331}We return to two walkers with unit initial weights. In the
+alternating schedule each block of four steps consists of two
+departures followed by two returns. Both walkers start each
+block at the center. At the start of block $m+1$, $m\ge0$, put
+\[
+ l=L_{4m},\qquad r=R_{4m},\qquad s=l+r=4m+2,\qquad P=lr .
+\]
+\leavevmode\phantomsection\label{nt:338}Write $D$ for the number of left departures in this block and
+$P'$ for the product at its end. Given the starting weights,
+each departure has marginal probability $l/s$ of going left.
+Indeed the second has probability $(l+l/s)/(s+1)=l/s$.
+The two departures use different edges with probability
+$2lr/(s(s+1))$. Hence
+\begin{align*}
+ P'&=(l+2D)(r+2(2-D))\\
+   &=P+2Dr+2(2-D)l+4D(2-D),\\
+ \E[P'\mid l,r]&=P\left(1+\frac8s+\frac8{s(s+1)}\right),
+\end{align*}
+since $D(2-D)$ is the indicator of two different edges.
+
+\leavevmode\phantomsection\label{nt:351}The two linear factors in the following normalization remove
+the terms of orders $s^{-1}$ and $s^{-2}$ in the multiplier.
+Direct division gives
+\[
+ \E\left[\frac{P'}{(s+4)(s+6)}\ \middle|\ l,r\right]
+ =\frac P{s(s+2)}
+   \left(1+\frac8{(s+1)(s+4)(s+6)}\right).
+\]
+The initial ratio is $1/8$. Its expectation strictly increases,
+reaching $19/144$ after the first block and
+$(19/144)(106/105)$ after the second. On the other hand
+\[
+ \frac P{s(s+2)}
+   =\frac{s}{s+2}N_{4m}(1-N_{4m})
+   \longrightarrow U_{\rm alt}(1-U_{\rm alt})
+\]
+almost surely by Theorem~\ref{general}. Bounded convergence
+gives the claimed lower bound for $H(U_{\rm alt})$.
+
+\section{Two randomly selected walkers}\label{sec:random}
+
+\leavevmode\phantomsection\label{nt:372}At each odd time exactly one walker is outside. At the next
+even time both are at the center or both are outside. This
+parity observation allows us to follow just two expectations
+from one odd time to the next.
+
+\leavevmode\phantomsection\label{nt:377}At time $2n-1$, $n\ge1$, the total weight is $t=2n+1$.
+Put $T=t+1=2n+2$. Let $P=L_{2n-1}R_{2n-1}$ and let $Z$ be the weight
+of the edge opposite the outside walker. Write $P',Z'$ for the
+corresponding quantities two steps later. Incrementing one edge
+adds the opposite weight to the product. Under a proportional draw
+from weights with product $P$ and sum $t$, the mean opposite weight
+is $2P/t$.
+
+\leavevmode\phantomsection\label{nt:385}Condition on the full current state. The next two steps contain one
+departure and one return. Their two possible orders have probability
+$1/2$ each. In each order the conditional mean of $(P',Z')$ is a
+linear function of $(P,Z)$, viewed as column vectors.
+
+\smallskip
+\leavevmode\phantomsection\label{nt:391}\noindent\emph{Return first.}
+The return raises the product to $P+Z$ and the total to $T$.
+The departure then gives the map
+\[
+ F_T\pair{P}{Z}
+ =\pair{(1+2/T)(P+Z)}{2(P+Z)/T}.
+\]
+
+\leavevmode\phantomsection\label{nt:399}\noindent\emph{Departure first.}
+After the departure the expected product is $(1+2/t)P$.
+The old outside walker now has mean opposite weight
+$Z+Z/t=TZ/t$, and the new one has mean opposite weight $2P/t$.
+The coin selects either for return with equal probability. Thus
+the expected increment to the product on return is
+$P/t+TZ/(2t)$. The walker who stays outside has this same mean
+opposite weight just before the return. The return increases that
+weight by one precisely when the two walkers occupy different
+endpoints, an event of probability $Z/t$. Hence the map is
+\[
+ G_T\pair{P}{Z}
+ =\pair{(1+3/t)P+TZ/(2t)}{P/t+(T+2)Z/(2t)}.
+\]
+
+\leavevmode\phantomsection\label{nt:414}Both maps preserve componentwise order. For $v(T)=(T^2,2T)^{\mathsf T}$
+direct substitution gives
+\[
+ F_T v(T)=v(T+2),\qquad
+ G_T v(T)=v(T+2)+\frac4{T-1}\pair{1}{1}.
+\]
+The mean vector therefore evolves by the nonnegative linear map
+$(F_T+G_T)/2$. At time one it equals $(2,1)^{\mathsf T}=v(4)/8$.
+At time three it is
+\[
+ \frac18\left(v(6)+\frac23\pair{1}{1}\right)
+ =\pair{55/12}{19/12}
+ \ \ge\ \frac{55}{432}v(6).
+\]
+The two identities propagate this last comparison to all $n\ge2$.
+In particular
+\[
+ \E[N_{2n-1}(1-N_{2n-1})]
+ =\frac{\E[P]}{(T-1)^2}
+ \ \ge\ \frac{55}{432}\frac{T^2}{(T-1)^2}.
+\]
+
+Taking limits by bounded convergence gives $H(U_{\rm rd})\ge55/432$.
+
+\leavevmode\phantomsection\label{nt:438}For an upper bound the first component needs a small correction.
+Put $M_T=(F_T+G_T)/2$ and
+$w(T)=(T^2-3/2,2T)^{\mathsf T}$. Subtracting $3/2$ times the
+first column of $M_T$ and adding back $3/2$ in the first
+component gives
+\[
+ M_Tw(T)-w(T+2)=
+ \begin{pmatrix}
+ \displaystyle\frac2{T-1}-\frac32\left(\frac1T+\frac3{2(T-1)}\right)\\[6pt]
+ \displaystyle\frac{6-T}{4T(T-1)}
+ \end{pmatrix}
+ \le\pair{0}{0}
+ \qquad (T\ge6).
+\]
+At time three the first component $55/12$ equals
+$(55/414)(36-3/2)$, and $19/12\le(55/414)\,12$.
+Order preservation therefore yields
+\[
+ \E[N_{2n-1}(1-N_{2n-1})]
+ \le\frac{55}{414}\frac{T^2-3/2}{(T-1)^2}
+ \qquad(n\ge2).
+\]
+Passing to the limit proves the upper bound.
+
+\begin{proof}[Proof of Theorem~\ref{two}]
+\leavevmode\phantomsection\label{nt:463}There is overlap in the first two steps with probability one
+for the alternating schedule and probability $1/2$ for the
+random schedule. Theorem~\ref{general} gives convergence, the
+density assertions and exclusion of the Beta family. The two
+limits both have mean $1/2$, so the variance of either limit
+$V$ is $1/4-H(V)$. Subtracting the bounds in
+Sections~\ref{sec:alternating} and~\ref{sec:random} gives
+\[
+ H(U_{\rm alt})-H(U_{\rm rd})
+ \ge \frac{19}{144}\frac{106}{105}-\frac{55}{414}
+ =\frac{61}{173880}.
+\]
+\end{proof}
+
+\section{Fluctuations at moves and at meetings}\label{sec:clt}
+
+Each departure contributes two traversals, one of which may
+still be pending. Thus a large number of moves corresponds to
+about half as many observations in the comparison urn. This
+determines the variance on the move clock.
+
+\leavevmode\phantomsection\label{nt:484}Write $\mathcal F_m$ for the history of the labels chosen and the
+moves made through step $m$. Denote a centered Gaussian law of
+variance $v>0$ by $\mathcal N_v$. Write $\mathcal L(Z\mid\mathcal H)$
+for a conditional law and $d_{\rm TV}$ for total variation distance,
+the supremum of probability differences in absolute value over
+measurable sets.
+
+\begin{theorem}\label{clt}
+\leavevmode\phantomsection\label{nt:492}Under the assumptions of Theorem~\ref{general}, almost surely,
+\begin{equation}\label{clock}
+ d_{\rm TV}\left(
+ \mathcal L\big(\sqrt m\,(N_m-U)\mid\mathcal F_m\big),
+ \mathcal N_{2N_m(1-N_m)}\right)=O(m^{-1/2}).
+\end{equation}
+\leavevmode\phantomsection\label{nt:498}The implicit constant may depend on the path. The same rate
+holds with $\mathcal F_m$ replaced by the single observation
+$\sigma(N_m)$ or by any intermediate information between
+$\sigma(N_m)$ and $\mathcal F_m$. In particular, the
+conditional laws converge in total variation to $\mathcal N_{2U(1-U)}$.
+\leavevmode\phantomsection\label{nt:500}For the two schedules in Theorem~\ref{two}, put $\tau_0=0$ and let
+$\tau_j$ be the first time strictly after $\tau_{j-1}$ when both
+walkers are at the center. Then almost surely,
+\[
+ d_{\rm TV}\left(
+ \mathcal L\big(\sqrt j\,(N_{\tau_j}-U)\mid\mathcal F_{\tau_j}\big),
+ \mathcal N_{U(1-U)/2}\right)\longrightarrow 0 .
+\]
+One can also condition in the second statement on
+$\sigma(N_0,\ldots,N_j)$ or on $\sigma(N_{\tau_i}:0\le i\le j)$.
+\end{theorem}
+
+This gives the conditional central limit theorem and the absence of
+atoms asked for in \cite[Conjecture 3.10]{GMR}, with a distinction
+between the clocks. Equation (3.1) of \cite{GMR} uses the meeting
+clock. In the weak convergence statement immediately following it,
+the proportion is indexed by individual moves. The variance there
+must be multiplied by four for the displayed move normalization. Indeed, in the alternating case
+$\tau_j=4j$, so at these times the move normalization doubles
+the meeting normalization. Integrating the conditional limits in
+Theorem~\ref{clt} gives the corresponding Gaussian mixtures.
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:523}Write $d_m$ for the number of departures through step $m$.
+The number of walkers outside is $2d_m-m$, between zero and $K$.
+For $n=d_m$, the comparison urn has observed $Y_n$ left draws
+and $n-Y_n$ right draws. Write $\Pi_m=\Beta(A_n/2,B_n/2)$.
+This is the conditional law of the limiting proportion in that urn,
+by the mixture representation in Section~\ref{sec:compare}.
+Each left draw multiplies the mixing density by the parameter,
+and each right draw by its complement, before normalization.
+
+\leavevmode\phantomsection\label{nt:532}First compare the two conditional laws after a given history.
+At every $m$ we have
+\begin{equation}\label{restart}
+ d_{\rm TV}\big(\mathcal L(U\mid\mathcal F_m),\Pi_m\big)
+ \le K\sqrt{2\left(\frac{A_n+2}{A_n^2}+\frac{B_n+2}{B_n^2}\right)} .
+\end{equation}
+To prove it, fix the entire schedule as well. Pending returns may
+still depend on past choices. For every future departure with
+index $i+1$, $i\ge n$, the inequalities used in Lemma~\ref{eqv}
+hold with that past. In the direction from $\mathsf P$ to
+$\mathsf Q$ we have
+\[
+ d(p_i,q_i)\le\frac{(p_i-q_i)^2}{q_i(1-q_i)}
+ \le\frac{4K^2}{A_i B_i}.
+\]
+Start the reciprocal-weight estimate~\eqref{summable} at $n$
+instead of zero, replacing $a,b$ by $A_n,B_n$. Thus the
+relative entropy on every finite future segment is bounded by
+$4K^2((A_n+2)/A_n^2+(B_n+2)/B_n^2)$. Group by an event as in
+Lemma~\ref{eqv} and use $d(x,y)\ge2(x-y)^2$.
+This last inequality follows by differentiating twice in $x$,
+since $1/(x(1-x))\ge4$, with endpoints by continuity.
+Approximation by finite events proves the bound for every
+event of the limit. The comparison law and bound do not depend
+on future labels, so we can average over those labels. This
+proves~\eqref{restart}. As $Y_n/n\to U$ with $0<U<1$,
+its right side is $O(m^{-1/2})$ almost surely.
+
+\leavevmode\phantomsection\label{nt:560}Here is the normal approximation needed for $\Pi_m$.
+For $t>0$ and $p\in(0,1)$ suppose $W$ has law $\Beta(tp,t(1-p))$.
+As $t\to\infty$,
+\[
+ d_{\rm TV}\big(\mathcal L(\sqrt t\,(W-p)),\mathcal N_{p(1-p)}\big)
+ = O(t^{-1/2})
+\]
+uniformly for $p$ in any compact subinterval of $(0,1)$.
+Indeed, for $x=p+z/\sqrt t$ in a slightly larger compact
+subinterval, Stirling's formula~\cite[Section 5.11]{DLMF} gives
+the density at $z$ as
+\[
+ (1+O(t^{-1}))\,
+ \frac{\sqrt{p(1-p)}}{\sqrt{2\pi}\,x(1-x)}
+ \exp\big(-t d(p,x)\big).
+\]
+The exponent and its quadratic approximation $-z^2/(2p(1-p))$
+are both at most $-2z^2$. By Taylor expansion their difference
+is bounded by a constant times $|z|^3/\sqrt t$.
+The prefactor differs from the normal prefactor by
+$O(t^{-1}+|z|/\sqrt t)$. By the mean value theorem the density
+difference in absolute value is therefore at most a constant
+times $t^{-1/2}(1+|z|+|z|^3)e^{-2z^2}$ for $t\ge1$ large.
+The two tails outside the larger interval in the $x$ coordinate
+have probability $O(t^{-1})$ by Chebyshev's inequality, since
+$\operatorname{Var}(W)=p(1-p)/(t+1)$. Integration proves the claim.
+
+\leavevmode\phantomsection\label{nt:587}Apply this with $t=n+S/2$ and $p=q_n$. Here
+$m/t=2+O(m^{-1})$ and $|N_m-q_n|\le K/(S+m)$ by removing
+the pending units from the weights. The distance between two
+normal laws with parameters in a compact set of means and
+positive variances is bounded by a constant times the sum of
+the absolute changes in the parameters. This follows by integrating
+the absolute derivatives of the normal density. On each path
+where $q_n\to U\in(0,1)$, the parameters eventually stay in
+such a compact set. The extra shift after scaling has size
+at most $K\sqrt m/(S+m)$. Using~\eqref{restart} and the
+symmetry of the centered normal gives~\eqref{clock}.
+
+All estimates here are uniform for histories with $N_m$ in
+any fixed compact subinterval of $(0,1)$, once $m$ is large
+enough. Indeed, $q_n$ is within $K/(S+m)$ of that observable
+proportion and $n$ is between $m/2$ and $(m+K)/2$.
+Thus both $A_n$ and $B_n$ are bounded below by a fixed positive
+multiple of $m$, and the normal parameters range over a common
+compact set with variance bounded away from zero. When we
+average over any histories sharing $N_m$, the target Gaussian
+stays fixed. Convexity of total variation gives the same bound
+for the mixture. Almost surely $N_m$ eventually belongs to
+one of a countable family of such subintervals exhausting
+$(0,1)$, which proves the assertion for less information.
+
+\leavevmode\phantomsection\label{nt:599}For alternating selection, $\tau_j/j=4$. Under fair selection the
+successive spacings are independent with the law of twice a
+geometric variable of parameter $1/2$ on the positive integers.
+Starting with both walkers at the center, after each odd number
+of moves exactly one is outside. A fair choice brings that walker
+back with probability $1/2$, and otherwise sends the other one out.
+The next move again leaves exactly one outside. Independence
+after a meeting follows from independence of the labels. This is
+the return-time law in \cite[Theorem 3.3(ii)]{GMR}.
+In particular $\tau_j/j\to4$ almost surely by the strong law.
+At a finite stopping time, the conditional law given the stopped
+history is the corresponding deterministic-time kernel on each
+event specifying the time. Applying the first conclusion at
+$\tau_j$ and multiplying by $\sqrt{j/\tau_j}$ gives the second.
+
+\leavevmode\phantomsection\label{nt:614}Finally take either smaller filtration $\mathcal H_j$ in the
+statement. It lies in $\mathcal F_{\tau_j}$ and reveals $U$ in
+the limit. The distance of the stopped conditional law from
+$\mathcal N_{U(1-U)/2}$ is bounded by one and tends to zero.
+So does its conditional expectation given $\mathcal H_j$.
+Indeed, for any bounded sequence tending to zero almost surely,
+bound its absolute value by the supremum of the absolute values
+from any fixed index onward. The conditional expectations of
+this supremum converge by martingale convergence. Their limits
+decrease to zero as the fixed index grows, by conditional
+dominated convergence. Replace $U$ in the Gaussian by $N_j$
+or $N_{\tau_j}$, respectively. The resulting distance also
+tends to zero by continuity. The new Gaussian is
+$\mathcal H_j$-measurable, so convexity of total variation
+bounds the distance after conditioning on $\mathcal H_j$ by
+the conditional expectation of this distance. Replacing the
+proportion by $U$ again concludes the proof.
+\end{proof}
+
+\section*{Open problems}
+The comparison of the two schedules in~\cite[Section 3]{GMR}
+suggests several further questions.
+\begin{enumerate}
+\item With two walkers and unit weights, does random selection
+give at least as large an expectation as alternation for every
+convex function of the limit that is continuous on $[0,1]$?
+The argument in Sections~\ref{sec:alternating} and~\ref{sec:random}
+compares the second moments. It gives no comparison of the
+expected excess over a fixed threshold.
+\item Which deterministic schedules minimize the variance for
+two walkers with unit weights? In~\eqref{deficit}, leaving a
+walker out increases the direct contribution to a deficit but
+can lower the weight on a deficit inherited from an earlier pair.
+\item For alternating walkers with unit weights, does
+$\Prob\{U_{\rm alt}\le x\}/\sqrt{x}$ have a finite positive
+limit as $x$ decreases to zero? Lemma~\ref{endpoint} counts
+histories starting with a long run to the right. It gives no
+matching upper estimate for the other histories.
+\item For the two schedules of Theorem~\ref{two}, is there a
+continuous version of the density on $(0,1)$? Lemma~\ref{eqv}
+compares null sets. Its entropy estimate gives no pointwise
+control of the density on shrinking intervals.
+\item For alternating walkers with unit weights, does the
+distance in~\eqref{clock}, multiplied by $\sqrt m$, have
+an almost sure limit along meeting times? The comparison
+with the urn and the normal approximation both give errors
+on the scale in question. Adding the bounds loses any
+cancellation.
+\end{enumerate}
+
+\section*{Code and data availability}
+The proof uses no external data or computer calculation. The
+\href{https://github.com/yspennstate/limit-laws-for-interacting-edge-reinforced-walks-on-a-three-vertex-path}{repository for this paper}
+contains the source and the compiled paper. The research used
+Math Brain~\cite{MathBrainRepo}.
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}. See also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+The author directed a project on AI-assisted mathematical research
+and authorized publication. The questions arose in work by
+Michel~\cite{M} and Gantert, Michel and de Paula Reis~\cite{GMR}.
+An OpenAI Codex session developed the initial argument on the
+randomly selected pair. Another session checked that argument.
+A further Codex session extended the comparison to arbitrary
+independent schedules, derived the criterion for a Beta law,
+computed the variance separation, and prepared the paper.
+A separate Codex session reviewed the extended argument and
+suggested using the entropy estimate after conditioning to
+quantify the normal approximation. Short histories were checked
+by enumeration. No proof assistant was used. The author takes
+responsibility for the results, references and any remaining errors.
+
+\begin{thebibliography}{10}
+\raggedright
+\bibitem{EP} F. Eggenberger and G. P\'olya,
+\emph{\"Uber die Statistik verketteter Vorg\"ange},
+Z. Angew. Math. Mech. \textbf{3} (1923), 279--289.
+\href{https://doi.org/10.1002/zamm.19230030407}{doi:10.1002/zamm.19230030407}.
+\bibitem{GMR} N. Gantert, F. Michel and G. H. de Paula Reis,
+\emph{Interacting edge-reinforced random walks},
+ALEA Lat. Am. J. Probab. Math. Stat. \textbf{21} (2024), 1041--1072.
+\href{https://doi.org/10.30757/ALEA.v21-41}{doi:10.30757/ALEA.v21-41}.
+\bibitem{M} F. Michel, \emph{Variations on reinforced random walks},
+Master's thesis, posted 2023.
+\href{https://arxiv.org/abs/2309.02475}{arXiv:2309.02475}.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions,
+\emph{Gamma function, asymptotic expansions},
+\href{https://dlmf.nist.gov/5.11}{Section 5.11}.
+\bibitem{Pem} R. Pemantle,
+\emph{A survey of random processes with reinforcement},
+Probab. Surv. \textbf{4} (2007), 1--79.
+\href{https://doi.org/10.1214/07-PS094}{doi:10.1214/07-PS094}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math research brain: methods}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research},
+October 2026. \href{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}{Project page}.
+\href{https://doi.org/10.5281/zenodo.24150837}{doi:10.5281/zenodo.24150837}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, methods and examples, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+
+\clearpage
+\section*{Table of notation}\label{tab:notation}
+\noindent Entries follow the argument. The section number opens the section and the page number opens the passage defining the symbol. Where a symbol changes meaning, look for its entry in the relevant section.
+\par\smallskip
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.255\linewidth}>{\raggedright\arraybackslash}p{.53\linewidth}>{\raggedright\arraybackslash}p{.17\linewidth}@{}}
+\hline
+\textbf{Symbol} & \textbf{Meaning in this passage} & \textbf{Where defined} \\
+\hline
+\endfirsthead
+\multicolumn{3}{@{}l}{\textbf{Table of notation} (continued)}\\[3pt]
+\hline
+\textbf{Symbol} & \textbf{Meaning in this passage} & \textbf{Where defined} \\
+\hline
+\endhead
+\hline
+\endfoot
+$-1,0,1$ & Left endpoint, center and right endpoint of the path. & \hyperref[sec:model]{\S\,\ref*{sec:model}}\enspace\hyperref[nt:40]{p.\,\pageref*{nt:40}} \\[1pt]
+$1,2$ & Labels of the two walkers in the initial model. & \hyperref[sec:model]{\S\,\ref*{sec:model}}\enspace\hyperref[nt:40]{p.\,\pageref*{nt:40}} \\[1pt]
+$\text{step}$ & A move of one walker. Each traversal adds one to the weight of its edge. & \hyperref[sec:model]{\S\,\ref*{sec:model}}\enspace\hyperref[nt:40]{p.\,\pageref*{nt:40}} \\[1pt]
+$\text{alternating}$ & Choose the first walker, then the second, and repeat. & \hyperref[sec:model]{\S\,\ref*{sec:model}}\enspace\hyperref[nt:40]{p.\,\pageref*{nt:40}} \\[1pt]
+$\text{random}$ & Choose independently and uniformly from the two walkers at each step. & \hyperref[sec:model]{\S\,\ref*{sec:model}}\enspace\hyperref[nt:40]{p.\,\pageref*{nt:40}} \\[1pt]
+$m$ & Number of moves made so far, starting at zero. & \hyperref[sec:model]{\S\,\ref*{sec:model}}\enspace\hyperref[nt:49]{p.\,\pageref*{nt:49}} \\[1pt]
+$L_m$ & Weight of the left edge after $m$ moves. & \hyperref[sec:model]{\S\,\ref*{sec:model}}\enspace\hyperref[nt:49]{p.\,\pageref*{nt:49}} \\[1pt]
+$R_m$ & Weight of the right edge after $m$ moves. & \hyperref[sec:model]{\S\,\ref*{sec:model}}\enspace\hyperref[nt:49]{p.\,\pageref*{nt:49}} \\[1pt]
+$N_m$ & Share of the total weight belonging to the left edge. & \hyperref[sec:model]{\S\,\ref*{sec:model}}\enspace\hyperref[nt:49]{p.\,\pageref*{nt:49}} \\[1pt]
+$U_{\rm alt}$ & Limit of that share under the alternating schedule. & \hyperref[sec:model]{\S\,\ref*{sec:model}}\enspace\hyperref[nt:49]{p.\,\pageref*{nt:49}} \\[1pt]
+$U_{\rm rd}$ & Limit under independent fair selection. & \hyperref[sec:model]{\S\,\ref*{sec:model}}\enspace\hyperref[nt:49]{p.\,\pageref*{nt:49}} \\[1pt]
+$V$ & Any random proportion in the unit interval. & \hyperref[sec:model]{\S\,\ref*{sec:model}}\enspace\hyperref[nt:55]{p.\,\pageref*{nt:55}} \\[1pt]
+$\E$ & Expectation under the law in use. & \hyperref[sec:model]{\S\,\ref*{sec:model}}\enspace\hyperref[nt:55]{p.\,\pageref*{nt:55}} \\[1pt]
+$H(V)$ & Mean of the product of the proportion and its complement. & \hyperref[sec:model]{\S\,\ref*{sec:model}}\enspace\hyperref[nt:55]{p.\,\pageref*{nt:55}} \\[1pt]
+$\text{a.s.}$ & Almost surely, meaning with probability one. & \hyperref[sec:model]{\S\,\ref*{sec:model}}\enspace\hyperref[nt:55]{p.\,\pageref*{nt:55}} \\[1pt]
+$\text{a.e.}$ & Almost everywhere with respect to Lebesgue measure. & \hyperref[sec:model]{\S\,\ref*{sec:model}}\enspace\hyperref[nt:55]{p.\,\pageref*{nt:55}} \\[1pt]
+$K$ & Total number of walkers, finite and positive. & \hyperref[sec:model]{\S\,\ref*{sec:model}}\enspace\hyperref[nt:76]{p.\,\pageref*{nt:76}} \\[1pt]
+$a$ & Initial weight on the left, strictly positive. & \hyperref[sec:model]{\S\,\ref*{sec:model}}\enspace\hyperref[nt:76]{p.\,\pageref*{nt:76}} \\[1pt]
+$b$ & Initial weight on the right, strictly positive. & \hyperref[sec:model]{\S\,\ref*{sec:model}}\enspace\hyperref[nt:76]{p.\,\pageref*{nt:76}} \\[1pt]
+$S$ & Initial total weight $a+b$. & \hyperref[sec:model]{\S\,\ref*{sec:model}}\enspace\hyperref[nt:76]{p.\,\pageref*{nt:76}} \\[1pt]
+$\mu$ & Initial left proportion $a/S$. & \hyperref[sec:model]{\S\,\ref*{sec:model}}\enspace\hyperref[nt:76]{p.\,\pageref*{nt:76}} \\[1pt]
+$\text{schedule}$ & Infinite sequence of walker labels, independent of the edge randomization. & \hyperref[sec:model]{\S\,\ref*{sec:model}}\enspace\hyperref[nt:76]{p.\,\pageref*{nt:76}} \\[1pt]
+$\text{departure}$ & Step from the center to either endpoint. & \hyperref[sec:model]{\S\,\ref*{sec:model}}\enspace\hyperref[nt:76]{p.\,\pageref*{nt:76}} \\[1pt]
+$\text{return}$ & Forced step from an endpoint to the center. & \hyperref[sec:model]{\S\,\ref*{sec:model}}\enspace\hyperref[nt:76]{p.\,\pageref*{nt:76}} \\[1pt]
+$\text{overlap}$ & A departure while an earlier one is awaiting a return. & \hyperref[sec:model]{\S\,\ref*{sec:model}}\enspace\hyperref[nt:76]{p.\,\pageref*{nt:76}} \\[1pt]
+$\Beta(u,v)$ & Beta probability measure with positive shape parameters $u$ and $v$. & \hyperref[sec:model]{\S\,\ref*{sec:model}}\enspace\hyperref[nt:85]{p.\,\pageref*{nt:85}} \\[1pt]
+$x$ & Possible value of the proportion, between zero and one. & \hyperref[sec:model]{\S\,\ref*{sec:model}}\enspace\hyperref[nt:85]{p.\,\pageref*{nt:85}} \\[1pt]
+$U$ & Limiting left proportion for the given schedule and initial weights. & \hyperref[sec:model]{\S\,\ref*{sec:model}}\enspace\hyperref[nt:89]{p.\,\pageref*{nt:89}} \\[1pt]
+$\text{same null sets}$ & Each of the two laws gives probability zero to every set of probability zero under the other. & \hyperref[sec:model]{\S\,\ref*{sec:model}}\enspace\hyperref[nt:89]{p.\,\pageref*{nt:89}} \\[1pt]
+$\text{P\'olya urn}$ & Comparison process crediting both traversals at departure. & \hyperref[sec:model]{\S\,\ref*{sec:model}}\enspace\hyperref[nt:102]{p.\,\pageref*{nt:102}} \\[1pt]
+$i$ & Departure index, counted from one. & \hyperref[sec:compare]{\S\,\ref*{sec:compare}}\enspace\hyperref[nt:113]{p.\,\pageref*{nt:113}} \\[1pt]
+$X_i$ & Indicator that departure $i$ uses the left edge. & \hyperref[sec:compare]{\S\,\ref*{sec:compare}}\enspace\hyperref[nt:113]{p.\,\pageref*{nt:113}} \\[1pt]
+$n$ & Number of departures already observed. & \hyperref[sec:compare]{\S\,\ref*{sec:compare}}\enspace\hyperref[nt:113]{p.\,\pageref*{nt:113}} \\[1pt]
+$Y_n$ & Number of left choices among the first $n$ departures. & \hyperref[sec:compare]{\S\,\ref*{sec:compare}}\enspace\hyperref[nt:113]{p.\,\pageref*{nt:113}} \\[1pt]
+$A_n$ & Left weight if all $n$ departures have been matched by returns. & \hyperref[sec:compare]{\S\,\ref*{sec:compare}}\enspace\hyperref[nt:113]{p.\,\pageref*{nt:113}} \\[1pt]
+$B_n$ & Right weight under the same convention. & \hyperref[sec:compare]{\S\,\ref*{sec:compare}}\enspace\hyperref[nt:113]{p.\,\pageref*{nt:113}} \\[1pt]
+$D_n$ & Total weight $S+2n$ with the outstanding returns included. & \hyperref[sec:compare]{\S\,\ref*{sec:compare}}\enspace\hyperref[nt:113]{p.\,\pageref*{nt:113}} \\[1pt]
+$r_n$ & Number of returns still due just before departure $n+1$. & \hyperref[sec:compare]{\S\,\ref*{sec:compare}}\enspace\hyperref[nt:124]{p.\,\pageref*{nt:124}} \\[1pt]
+$\ell_n$ & Number of these outstanding returns on the left. & \hyperref[sec:compare]{\S\,\ref*{sec:compare}}\enspace\hyperref[nt:124]{p.\,\pageref*{nt:124}} \\[1pt]
+$p_n$ & Conditional probability of a left departure in the actual process. & \hyperref[sec:compare]{\S\,\ref*{sec:compare}}\enspace\hyperref[nt:124]{p.\,\pageref*{nt:124}} \\[1pt]
+$q_n$ & Corresponding probability $A_n/D_n$ in the comparison urn. & \hyperref[sec:compare]{\S\,\ref*{sec:compare}}\enspace\hyperref[nt:124]{p.\,\pageref*{nt:124}} \\[1pt]
+$\mathsf P$ & Probability law of the binary departure sequence for the fixed schedule. & \hyperref[sec:compare]{\S\,\ref*{sec:compare}}\enspace\hyperref[nt:133]{p.\,\pageref*{nt:133}} \\[1pt]
+$\mathsf Q$ & Law of this sequence in the comparison urn. & \hyperref[sec:compare]{\S\,\ref*{sec:compare}}\enspace\hyperref[nt:133]{p.\,\pageref*{nt:133}} \\[1pt]
+$1-p_n,1-q_n$ & Conditional probabilities of choosing the right edge. & \hyperref[sec:compare]{\S\,\ref*{sec:compare}}\enspace\hyperref[nt:143]{p.\,\pageref*{nt:143}} \\[1pt]
+$h_n$ & Chance of a left choice given the history, under either law. & \hyperref[sec:compare]{\S\,\ref*{sec:compare}}\enspace\hyperref[nt:152]{p.\,\pageref*{nt:152}} \\[1pt]
+$\E[\,\cdot\mid\cdot\,]$ & Expectation conditional on the specified history. & \hyperref[sec:compare]{\S\,\ref*{sec:compare}}\enspace\hyperref[nt:152]{p.\,\pageref*{nt:152}} \\[1pt]
+$\sum_{n\ge0}$ & Sum over all possible lengths of the observed history. & \hyperref[sec:compare]{\S\,\ref*{sec:compare}}\enspace\hyperref[nt:152]{p.\,\pageref*{nt:152}} \\[1pt]
+$d(x,y)$ & Relative entropy from the Bernoulli law with parameter $x$ to that with parameter $y$. & \hyperref[sec:compare]{\S\,\ref*{sec:compare}}\enspace\hyperref[nt:167]{p.\,\pageref*{nt:167}} \\[1pt]
+$x,y$ & Success probabilities in the binary comparison. & \hyperref[sec:compare]{\S\,\ref*{sec:compare}}\enspace\hyperref[nt:167]{p.\,\pageref*{nt:167}} \\[1pt]
+$\log$ & Natural logarithm. & \hyperref[sec:compare]{\S\,\ref*{sec:compare}}\enspace\hyperref[nt:167]{p.\,\pageref*{nt:167}} \\[1pt]
+$t$ & Positive argument in the elementary logarithm bound. & \hyperref[sec:compare]{\S\,\ref*{sec:compare}}\enspace\hyperref[nt:167]{p.\,\pageref*{nt:167}} \\[1pt]
+$C$ & Uniform bound on the relative entropies of finite histories. & \hyperref[sec:compare]{\S\,\ref*{sec:compare}}\enspace\hyperref[nt:179]{p.\,\pageref*{nt:179}} \\[1pt]
+$E$ & Event decided by finitely many choices. & \hyperref[sec:compare]{\S\,\ref*{sec:compare}}\enspace\hyperref[nt:185]{p.\,\pageref*{nt:185}} \\[1pt]
+$\mathsf P+\mathsf Q$ & Sum of the two measures for approximating events. & \hyperref[sec:compare]{\S\,\ref*{sec:compare}}\enspace\hyperref[nt:185]{p.\,\pageref*{nt:185}} \\[1pt]
+$\text{cylinder algebra}$ & All events determined by finitely many coordinates. & \hyperref[sec:compare]{\S\,\ref*{sec:compare}}\enspace\hyperref[nt:185]{p.\,\pageref*{nt:185}} \\[1pt]
+$j=0,\ldots,n$ & Number of ones among the first $n$ choices in the specified string. & \hyperref[sec:compare]{\S\,\ref*{sec:compare}}\enspace\hyperref[nt:199]{p.\,\pageref*{nt:199}} \\[1pt]
+$i=0,1,\ldots$ & Index in each product, starting at zero and stopping at the stated upper bound. & \hyperref[sec:compare]{\S\,\ref*{sec:compare}}\enspace\hyperref[nt:199]{p.\,\pageref*{nt:199}} \\[3pt]
+$\prod_{i=0}^{j-1}(a+2i)$ & Product of the $j$ successive left weights. This and the other products equal one when empty. & \hyperref[sec:compare]{\S\,\ref*{sec:compare}}\enspace\hyperref[nt:199]{p.\,\pageref*{nt:199}} \\[1pt]
+$x$ & Random success probability in the urn mixture. & \hyperref[sec:compare]{\S\,\ref*{sec:compare}}\enspace\hyperref[nt:199]{p.\,\pageref*{nt:199}} \\[1pt]
+$\to$ & Convergence, almost sure for the proportions in this argument. & \hyperref[sec:compare]{\S\,\ref*{sec:compare}}\enspace\hyperref[nt:199]{p.\,\pageref*{nt:199}} \\[1pt]
+$i,j$ & Indices of two departures, with $i$ earlier than $j$. & \hyperref[sec:overlap]{\S\,\ref*{sec:overlap}}\enspace\hyperref[nt:220]{p.\,\pageref*{nt:220}} \\[1pt]
+$w_{ij}$ & Contribution of departure $i$ by the time just before departure $j$, one or two. & \hyperref[sec:overlap]{\S\,\ref*{sec:overlap}}\enspace\hyperref[nt:220]{p.\,\pageref*{nt:220}} \\[1pt]
+$t_j$ & Actual total weight just before departure $j$. & \hyperref[sec:overlap]{\S\,\ref*{sec:overlap}}\enspace\hyperref[nt:220]{p.\,\pageref*{nt:220}} \\[1pt]
+$X_j$ & Indicator that the later departure goes left. & \hyperref[sec:overlap]{\S\,\ref*{sec:overlap}}\enspace\hyperref[nt:227]{p.\,\pageref*{nt:227}} \\[1pt]
+$c$ & Second moment of the comparison limit. & \hyperref[sec:overlap]{\S\,\ref*{sec:overlap}}\enspace\hyperref[nt:232]{p.\,\pageref*{nt:232}} \\[1pt]
+$\delta_{ij}$ & Difference between $c$ and the mixed moment for two distinct departures. & \hyperref[sec:overlap]{\S\,\ref*{sec:overlap}}\enspace\hyperref[nt:237]{p.\,\pageref*{nt:237}} \\[1pt]
+$h$ & Summation index for other departures before $j$. & \hyperref[sec:overlap]{\S\,\ref*{sec:overlap}}\enspace\hyperref[nt:237]{p.\,\pageref*{nt:237}} \\[1pt]
+$X_i^2$ & Square of the indicator, which is equal to the indicator itself. & \hyperref[sec:overlap]{\S\,\ref*{sec:overlap}}\enspace\hyperref[nt:237]{p.\,\pageref*{nt:237}} \\[1pt]
+$u,v$ & Later departure indices used to propagate a strict moment difference. & \hyperref[sec:overlap]{\S\,\ref*{sec:overlap}}\enspace\hyperref[nt:248]{p.\,\pageref*{nt:248}} \\[1pt]
+$w_{hu}$ & Weight from departure $h$ already counted just before departure $u$. & \hyperref[sec:overlap]{\S\,\ref*{sec:overlap}}\enspace\hyperref[nt:248]{p.\,\pageref*{nt:248}} \\[1pt]
+$C_0$ & Uniform positive constant in the lower tail estimate. & \hyperref[sec:overlap]{\S\,\ref*{sec:overlap}}\enspace\hyperref[nt:277]{p.\,\pageref*{nt:277}} \\[1pt]
+$n_0$ & First index from which that estimate holds. & \hyperref[sec:overlap]{\S\,\ref*{sec:overlap}}\enspace\hyperref[nt:277]{p.\,\pageref*{nt:277}} \\[1pt]
+$\Prob$ & Probability under the given model. & \hyperref[sec:overlap]{\S\,\ref*{sec:overlap}}\enspace\hyperref[nt:277]{p.\,\pageref*{nt:277}} \\[1pt]
+$n^{-a/2}$ & Power of $n$ in the lower bound for the probability of a small limit. & \hyperref[sec:overlap]{\S\,\ref*{sec:overlap}}\enspace\hyperref[nt:277]{p.\,\pageref*{nt:277}} \\[1pt]
+$E_n$ & Event that the first $n$ departures all use the right edge. & \hyperref[sec:overlap]{\S\,\ref*{sec:overlap}}\enspace\hyperref[nt:286]{p.\,\pageref*{nt:286}} \\[1pt]
+$O(i^{-2})$ & Quantity bounded in absolute value by a constant times $i^{-2}$ for large $i$, uniformly in the schedule. & \hyperref[sec:overlap]{\S\,\ref*{sec:overlap}}\enspace\hyperref[nt:286]{p.\,\pageref*{nt:286}} \\[1pt]
+$r_i$ & Number of unmatched departures just before choice $i+1$. & \hyperref[sec:overlap]{\S\,\ref*{sec:overlap}}\enspace\hyperref[nt:286]{p.\,\pageref*{nt:286}} \\[1pt]
+$b_n$ & Upper bound $a/(S+2n-K)$ on the conditional chance of a subsequent left traversal. & \hyperref[sec:overlap]{\S\,\ref*{sec:overlap}}\enspace\hyperref[nt:298]{p.\,\pageref*{nt:298}} \\[1pt]
+$u,v$ & Hypothetical Beta parameters of the actual limit. & \hyperref[sec:overlap]{\S\,\ref*{sec:overlap}}\enspace\hyperref[nt:321]{p.\,\pageref*{nt:321}} \\[1pt]
+$\theta$ & Common factor by which $a,b$ would have to be scaled to give $u,v$. & \hyperref[sec:overlap]{\S\,\ref*{sec:overlap}}\enspace\hyperref[nt:321]{p.\,\pageref*{nt:321}} \\[1pt]
+$O(x^{\theta a})$ & Upper bound up to a constant as the left endpoint is approached. & \hyperref[sec:overlap]{\S\,\ref*{sec:overlap}}\enspace\hyperref[nt:321]{p.\,\pageref*{nt:321}} \\[1pt]
+$m$ & Number of completed four-move blocks. & \hyperref[sec:alternating]{\S\,\ref*{sec:alternating}}\enspace\hyperref[nt:331]{p.\,\pageref*{nt:331}} \\[1pt]
+$l,r$ & Left and right weights at the start of a block. & \hyperref[sec:alternating]{\S\,\ref*{sec:alternating}}\enspace\hyperref[nt:331]{p.\,\pageref*{nt:331}} \\[1pt]
+$s$ & Total weight $4m+2$ at the start of that block. & \hyperref[sec:alternating]{\S\,\ref*{sec:alternating}}\enspace\hyperref[nt:331]{p.\,\pageref*{nt:331}} \\[1pt]
+$P$ & Product of the two starting weights. & \hyperref[sec:alternating]{\S\,\ref*{sec:alternating}}\enspace\hyperref[nt:331]{p.\,\pageref*{nt:331}} \\[1pt]
+$N_{4m}$ & Left weight fraction after $m$ blocks of four alternating steps. & \hyperref[sec:alternating]{\S\,\ref*{sec:alternating}}\enspace\hyperref[nt:331]{p.\,\pageref*{nt:331}} \\[1pt]
+$D$ & Number of left departures in the block, zero, one or two. & \hyperref[sec:alternating]{\S\,\ref*{sec:alternating}}\enspace\hyperref[nt:338]{p.\,\pageref*{nt:338}} \\[1pt]
+$P'$ & Product of the two weights at the end of the block. & \hyperref[sec:alternating]{\S\,\ref*{sec:alternating}}\enspace\hyperref[nt:338]{p.\,\pageref*{nt:338}} \\[1pt]
+$D(2-D)$ & Indicator that the two departures use different edges. & \hyperref[sec:alternating]{\S\,\ref*{sec:alternating}}\enspace\hyperref[nt:338]{p.\,\pageref*{nt:338}} \\[1pt]
+$P/(s(s+2))$ & Normalized product used for the alternating schedule. & \hyperref[sec:alternating]{\S\,\ref*{sec:alternating}}\enspace\hyperref[nt:351]{p.\,\pageref*{nt:351}} \\[1pt]
+$\text{odd time}$ & Time with exactly one walker outside the center. & \hyperref[sec:random]{\S\,\ref*{sec:random}}\enspace\hyperref[nt:372]{p.\,\pageref*{nt:372}} \\[1pt]
+$n$ & Index in the sequence of odd times $2n-1$. & \hyperref[sec:random]{\S\,\ref*{sec:random}}\enspace\hyperref[nt:377]{p.\,\pageref*{nt:377}} \\[1pt]
+$t$ & Total weight at the current odd time. & \hyperref[sec:random]{\S\,\ref*{sec:random}}\enspace\hyperref[nt:377]{p.\,\pageref*{nt:377}} \\[1pt]
+$T$ & Total weight one move later. & \hyperref[sec:random]{\S\,\ref*{sec:random}}\enspace\hyperref[nt:377]{p.\,\pageref*{nt:377}} \\[1pt]
+$P$ & Product of the two weights at the current odd time. & \hyperref[sec:random]{\S\,\ref*{sec:random}}\enspace\hyperref[nt:377]{p.\,\pageref*{nt:377}} \\[1pt]
+$Z$ & Weight on the edge opposite the outside walker. & \hyperref[sec:random]{\S\,\ref*{sec:random}}\enspace\hyperref[nt:377]{p.\,\pageref*{nt:377}} \\[1pt]
+$P',Z'$ & Product and opposite weight at the next odd time. & \hyperref[sec:random]{\S\,\ref*{sec:random}}\enspace\hyperref[nt:377]{p.\,\pageref*{nt:377}} \\[1pt]
+$N_{2n-1}$ & Left weight fraction at the odd time preceding the next two steps. & \hyperref[sec:random]{\S\,\ref*{sec:random}}\enspace\hyperref[nt:377]{p.\,\pageref*{nt:377}} \\[1pt]
+$(P,Z)$ & Pair written as a column vector for the two linear maps. & \hyperref[sec:random]{\S\,\ref*{sec:random}}\enspace\hyperref[nt:385]{p.\,\pageref*{nt:385}} \\[1pt]
+$F_T$ & Conditional mean map if the next move is a return. & \hyperref[sec:random]{\S\,\ref*{sec:random}}\enspace\hyperref[nt:391]{p.\,\pageref*{nt:391}} \\[1pt]
+$\pair{P}{Z}$ & Column with the weight product above the opposite weight. The maps act on such columns. & \hyperref[sec:random]{\S\,\ref*{sec:random}}\enspace\hyperref[nt:391]{p.\,\pageref*{nt:391}} \\[1pt]
+$G_T$ & Conditional mean map if the next move is a departure. & \hyperref[sec:random]{\S\,\ref*{sec:random}}\enspace\hyperref[nt:399]{p.\,\pageref*{nt:399}} \\[1pt]
+$(\cdot)^{\mathsf T}$ & Transpose, used to turn a row into a column. & \hyperref[sec:random]{\S\,\ref*{sec:random}}\enspace\hyperref[nt:414]{p.\,\pageref*{nt:414}} \\[1pt]
+$\le,\ge$ & For vectors, comparison in each component. & \hyperref[sec:random]{\S\,\ref*{sec:random}}\enspace\hyperref[nt:414]{p.\,\pageref*{nt:414}} \\[1pt]
+$v(T)$ & Reference vector $(T^2,2T)^{\mathsf T}$ for the lower bound. & \hyperref[sec:random]{\S\,\ref*{sec:random}}\enspace\hyperref[nt:414]{p.\,\pageref*{nt:414}} \\[1pt]
+$M_T$ & Mean of the two linear maps with equal probabilities. & \hyperref[sec:random]{\S\,\ref*{sec:random}}\enspace\hyperref[nt:438]{p.\,\pageref*{nt:438}} \\[1pt]
+$w(T)$ & Reference vector with first component decreased by $3/2$ for the upper bound. & \hyperref[sec:random]{\S\,\ref*{sec:random}}\enspace\hyperref[nt:438]{p.\,\pageref*{nt:438}} \\[1pt]
+$V$ & Limit in either of the two schedules with equal starting weights. & \hyperref[sec:random]{\S\,\ref*{sec:random}}\enspace\hyperref[nt:463]{p.\,\pageref*{nt:463}} \\[1pt]
+$\mathcal F_m$ & History of all selected labels and moves through time $m$. & \hyperref[sec:clt]{\S\,\ref*{sec:clt}}\enspace\hyperref[nt:484]{p.\,\pageref*{nt:484}} \\[1pt]
+$\mathcal N_v$ & Centered normal law with variance $v>0$. & \hyperref[sec:clt]{\S\,\ref*{sec:clt}}\enspace\hyperref[nt:484]{p.\,\pageref*{nt:484}} \\[1pt]
+$\mathcal L(Z\mid\mathcal H)$ & Conditional law of a random variable $Z$ given information $\mathcal H$. & \hyperref[sec:clt]{\S\,\ref*{sec:clt}}\enspace\hyperref[nt:484]{p.\,\pageref*{nt:484}} \\[1pt]
+$d_{\rm TV}$ & Total variation distance, the supremum of absolute differences of event probabilities. & \hyperref[sec:clt]{\S\,\ref*{sec:clt}}\enspace\hyperref[nt:484]{p.\,\pageref*{nt:484}} \\[1pt]
+$O(m^{-1/2})$ & Absolute bound by a path-dependent finite multiple of the reciprocal square root for all large $m$. & \hyperref[sec:clt]{\S\,\ref*{sec:clt}}\enspace\hyperref[nt:492]{p.\,\pageref*{nt:492}} \\[1pt]
+$2N_m(1-N_m)$ & Variance used at time $m$ for the normal approximation on the move scale. & \hyperref[sec:clt]{\S\,\ref*{sec:clt}}\enspace\hyperref[nt:492]{p.\,\pageref*{nt:492}} \\[1pt]
+$\sigma(N_m)$ & Information in the current proportion alone, with no knowledge of the labels or earlier steps. & \hyperref[sec:clt]{\S\,\ref*{sec:clt}}\enspace\hyperref[nt:498]{p.\,\pageref*{nt:498}} \\[1pt]
+$\sigma(\cdot)$ & Information generated by the observations in parentheses. & \hyperref[sec:clt]{\S\,\ref*{sec:clt}}\enspace\hyperref[nt:498]{p.\,\pageref*{nt:498}} \\[1pt]
+$j$ & Meeting index, beginning at zero. & \hyperref[sec:clt]{\S\,\ref*{sec:clt}}\enspace\hyperref[nt:500]{p.\,\pageref*{nt:500}} \\[1pt]
+$\tau_j$ & Time of the $j$th return of both walkers to the center, with $\tau_0=0$. & \hyperref[sec:clt]{\S\,\ref*{sec:clt}}\enspace\hyperref[nt:500]{p.\,\pageref*{nt:500}} \\[1pt]
+$\mathcal F_{\tau_j}$ & History through the meeting time, including the time itself. & \hyperref[sec:clt]{\S\,\ref*{sec:clt}}\enspace\hyperref[nt:500]{p.\,\pageref*{nt:500}} \\[1pt]
+$U(1-U)/2$ & Limiting variance on the meeting scale. & \hyperref[sec:clt]{\S\,\ref*{sec:clt}}\enspace\hyperref[nt:500]{p.\,\pageref*{nt:500}} \\[1pt]
+$\tau_0$ & Initial meeting time, taken to be zero. & \hyperref[sec:clt]{\S\,\ref*{sec:clt}}\enspace\hyperref[nt:500]{p.\,\pageref*{nt:500}} \\[1pt]
+$N_{\tau_j}$ & Left weight fraction at the $j$th return of both walkers to the center. & \hyperref[sec:clt]{\S\,\ref*{sec:clt}}\enspace\hyperref[nt:500]{p.\,\pageref*{nt:500}} \\[1pt]
+$\mathcal N_{U(1-U)/2}$ & Centered normal law with variance fixed by the limiting fraction at the meeting time scale. & \hyperref[sec:clt]{\S\,\ref*{sec:clt}}\enspace\hyperref[nt:500]{p.\,\pageref*{nt:500}} \\[1pt]
+$N_j$ & Fraction after $j$ individual steps, including steps away from the center. & \hyperref[sec:clt]{\S\,\ref*{sec:clt}}\enspace\hyperref[nt:500]{p.\,\pageref*{nt:500}} \\[1pt]
+$d_m$ & Number of departures in the first $m$ individual moves. & \hyperref[sec:clt]{\S\,\ref*{sec:clt}}\enspace\hyperref[nt:523]{p.\,\pageref*{nt:523}} \\[1pt]
+$n$ & Observed departure count $d_m$ when restarting the comparison. & \hyperref[sec:clt]{\S\,\ref*{sec:clt}}\enspace\hyperref[nt:523]{p.\,\pageref*{nt:523}} \\[1pt]
+$\Pi_m$ & Posterior Beta law with parameters $A_n/2,B_n/2$ in the comparison urn. & \hyperref[sec:clt]{\S\,\ref*{sec:clt}}\enspace\hyperref[nt:523]{p.\,\pageref*{nt:523}} \\[1pt]
+$i$ & Number of departures already seen at a future comparison step. & \hyperref[sec:clt]{\S\,\ref*{sec:clt}}\enspace\hyperref[nt:532]{p.\,\pageref*{nt:532}} \\[1pt]
+$p_i$ & Chance of going left at choice $i+1$ under the walk law. & \hyperref[sec:clt]{\S\,\ref*{sec:clt}}\enspace\hyperref[nt:532]{p.\,\pageref*{nt:532}} \\[1pt]
+$q_i$ & Chance of going left at the same choice under the urn law. & \hyperref[sec:clt]{\S\,\ref*{sec:clt}}\enspace\hyperref[nt:532]{p.\,\pageref*{nt:532}} \\[1pt]
+$t$ & Sum of the shape parameters for the Beta approximation. & \hyperref[sec:clt]{\S\,\ref*{sec:clt}}\enspace\hyperref[nt:560]{p.\,\pageref*{nt:560}} \\[1pt]
+$p$ & Mean of the Beta variable. & \hyperref[sec:clt]{\S\,\ref*{sec:clt}}\enspace\hyperref[nt:560]{p.\,\pageref*{nt:560}} \\[1pt]
+$W$ & Variable with law $\Beta(tp,t(1-p))$. & \hyperref[sec:clt]{\S\,\ref*{sec:clt}}\enspace\hyperref[nt:560]{p.\,\pageref*{nt:560}} \\[1pt]
+$z$ & Argument of the density after centering and scaling by $\sqrt t$. & \hyperref[sec:clt]{\S\,\ref*{sec:clt}}\enspace\hyperref[nt:560]{p.\,\pageref*{nt:560}} \\[1pt]
+$x$ & Unscaled argument $p+z/\sqrt t$ of the Beta density. & \hyperref[sec:clt]{\S\,\ref*{sec:clt}}\enspace\hyperref[nt:560]{p.\,\pageref*{nt:560}} \\[1pt]
+$\pi$ & Circle constant in the Gaussian normalization. & \hyperref[sec:clt]{\S\,\ref*{sec:clt}}\enspace\hyperref[nt:560]{p.\,\pageref*{nt:560}} \\[1pt]
+$\exp,e$ & Exponential function and its base. & \hyperref[sec:clt]{\S\,\ref*{sec:clt}}\enspace\hyperref[nt:560]{p.\,\pageref*{nt:560}} \\[1pt]
+$\operatorname{Var}(W)$ & Variance of $W$. & \hyperref[sec:clt]{\S\,\ref*{sec:clt}}\enspace\hyperref[nt:560]{p.\,\pageref*{nt:560}} \\[1pt]
+$O(t^{-1/2}), O(t^{-1})$ & Bounds up to a constant uniform in $p$ on any fixed compact subinterval. & \hyperref[sec:clt]{\S\,\ref*{sec:clt}}\enspace\hyperref[nt:560]{p.\,\pageref*{nt:560}} \\[1pt]
+$t,p$ & Values $n+S/2$ and $q_n$ used for the posterior law. & \hyperref[sec:clt]{\S\,\ref*{sec:clt}}\enspace\hyperref[nt:587]{p.\,\pageref*{nt:587}} \\[1pt]
+$\text{spacing}$ & Number of moves between two successive meetings. & \hyperref[sec:clt]{\S\,\ref*{sec:clt}}\enspace\hyperref[nt:599]{p.\,\pageref*{nt:599}} \\[1pt]
+$\text{geometric}$ & Number of independent trials up to and including the first success. & \hyperref[sec:clt]{\S\,\ref*{sec:clt}}\enspace\hyperref[nt:599]{p.\,\pageref*{nt:599}} \\[1pt]
+$\mathcal H_j$ & Information from all proportions up to move $j$ or from proportions observed at meetings through $j$. & \hyperref[sec:clt]{\S\,\ref*{sec:clt}}\enspace\hyperref[nt:614]{p.\,\pageref*{nt:614}} \\[1pt]
+\end{longtable}
+\endgroup
+
+\end{document}

@@ -1,0 +1,304 @@
+{
+  "labels": {
+    "nt:102": [
+      "1",
+      "2",
+      "section*.7"
+    ],
+    "nt:113": [
+      "2",
+      "2",
+      "section*.8"
+    ],
+    "nt:124": [
+      "2",
+      "2",
+      "section*.9"
+    ],
+    "nt:133": [
+      "2",
+      "2",
+      "section*.10"
+    ],
+    "nt:143": [
+      "2",
+      "2",
+      "section*.11"
+    ],
+    "nt:152": [
+      "2",
+      "3",
+      "section*.12"
+    ],
+    "nt:167": [
+      "2",
+      "3",
+      "section*.13"
+    ],
+    "nt:179": [
+      "2",
+      "3",
+      "section*.14"
+    ],
+    "nt:185": [
+      "2",
+      "3",
+      "section*.15"
+    ],
+    "nt:199": [
+      "2",
+      "3",
+      "section*.16"
+    ],
+    "nt:220": [
+      "3",
+      "4",
+      "section*.17"
+    ],
+    "nt:227": [
+      "3",
+      "4",
+      "section*.18"
+    ],
+    "nt:232": [
+      "4",
+      "4",
+      "section*.19"
+    ],
+    "nt:237": [
+      "3",
+      "4",
+      "section*.20"
+    ],
+    "nt:248": [
+      "3",
+      "4",
+      "section*.21"
+    ],
+    "nt:277": [
+      "5",
+      "4",
+      "section*.22"
+    ],
+    "nt:286": [
+      "3",
+      "4",
+      "section*.23"
+    ],
+    "nt:298": [
+      "3",
+      "5",
+      "section*.24"
+    ],
+    "nt:321": [
+      "3",
+      "5",
+      "section*.25"
+    ],
+    "nt:331": [
+      "4",
+      "5",
+      "section*.26"
+    ],
+    "nt:338": [
+      "4",
+      "5",
+      "section*.27"
+    ],
+    "nt:351": [
+      "4",
+      "5",
+      "section*.28"
+    ],
+    "nt:372": [
+      "5",
+      "6",
+      "section*.29"
+    ],
+    "nt:377": [
+      "5",
+      "6",
+      "section*.30"
+    ],
+    "nt:385": [
+      "5",
+      "6",
+      "section*.31"
+    ],
+    "nt:391": [
+      "5",
+      "6",
+      "section*.32"
+    ],
+    "nt:399": [
+      "5",
+      "6",
+      "section*.33"
+    ],
+    "nt:40": [
+      "1",
+      "1",
+      "section*.1"
+    ],
+    "nt:414": [
+      "5",
+      "6",
+      "section*.34"
+    ],
+    "nt:438": [
+      "5",
+      "6",
+      "section*.35"
+    ],
+    "nt:463": [
+      "5",
+      "7",
+      "section*.36"
+    ],
+    "nt:484": [
+      "6",
+      "7",
+      "section*.37"
+    ],
+    "nt:49": [
+      "1",
+      "1",
+      "section*.2"
+    ],
+    "nt:492": [
+      "6",
+      "7",
+      "section*.38"
+    ],
+    "nt:498": [
+      "6",
+      "7",
+      "section*.39"
+    ],
+    "nt:500": [
+      "6",
+      "7",
+      "section*.40"
+    ],
+    "nt:523": [
+      "6",
+      "8",
+      "section*.41"
+    ],
+    "nt:532": [
+      "6",
+      "8",
+      "section*.42"
+    ],
+    "nt:55": [
+      "1",
+      "1",
+      "section*.3"
+    ],
+    "nt:560": [
+      "6",
+      "8",
+      "section*.43"
+    ],
+    "nt:587": [
+      "6",
+      "8",
+      "section*.44"
+    ],
+    "nt:599": [
+      "6",
+      "9",
+      "section*.45"
+    ],
+    "nt:614": [
+      "6",
+      "9",
+      "section*.46"
+    ],
+    "nt:76": [
+      "1",
+      "2",
+      "section*.4"
+    ],
+    "nt:85": [
+      "1",
+      "2",
+      "section*.5"
+    ],
+    "nt:89": [
+      "2",
+      "2",
+      "section*.6"
+    ],
+    "sec:alternating": [
+      "4",
+      "5",
+      "section.4"
+    ],
+    "sec:clt": [
+      "6",
+      "7",
+      "section.6"
+    ],
+    "sec:compare": [
+      "2",
+      "2",
+      "section.2"
+    ],
+    "sec:model": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "sec:overlap": [
+      "3",
+      "4",
+      "section.3"
+    ],
+    "sec:random": [
+      "5",
+      "6",
+      "section.5"
+    ]
+  },
+  "pdf": "b10e791142aba4b75f85393be64c78fdf99bc2dd791dd578b1cd55aad7788d2f",
+  "review": {
+    "items": {
+      "70:A_n^2": {
+        "reason": "Square of the left weight with all returns credited, used to bound conditional total variation.",
+        "row": 35
+      },
+      "70:B_n^2": {
+        "reason": "Square of the right weight with all returns credited in the same bound.",
+        "row": 36
+      },
+      "70:K^2": {
+        "reason": "Square of the number of walkers from bounding the discrepancy in the left weight and squaring it.",
+        "row": 17
+      },
+      "70:T^2": {
+        "reason": "Square of the total weight one move later, used in both comparison vectors.",
+        "row": 94
+      },
+      "70:U^2": {
+        "reason": "Square of the limiting left proportion, used to compare second moments.",
+        "row": 28
+      },
+      "70:a^2": {
+        "reason": "Square of the initial left weight in the reciprocal sum bound.",
+        "row": 18
+      },
+      "70:b^2": {
+        "reason": "Square of the initial right weight in the reciprocal sum bound.",
+        "row": 19
+      },
+      "70:z^2": {
+        "reason": "Square of the centered, scaled density variable in the Gaussian approximation.",
+        "row": 134
+      }
+    },
+    "source": "2a18045f5160b06078e5af5ebd7e61b9bcdb6bd07e65fe02397f0f6180b741ce"
+  },
+  "source": "2a18045f5160b06078e5af5ebd7e61b9bcdb6bd07e65fe02397f0f6180b741ce",
+  "version": "1.0"
+}
